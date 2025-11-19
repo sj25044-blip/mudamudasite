@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>無駄ウェブ — 何もしないサイト</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7dd3fc;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Helvetica Neue", Arial, Meiryo, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(125,211,252,0.05), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(139,92,246,0.03), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      box-sizing:border-box;
+    }
+    .card{
+      width:920px;
+      max-width:95vw;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:0.2px;
+    }
+    p.lead{ margin:0 0 18px 0; color:var(--muted); }
+    .screen{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.02));
+      border-radius:12px;
+      padding:18px;
+      min-height:320px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    /* 無駄要素 */
+    .blinker{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:8px;
+      background:var(--glass);
+      font-weight:700;
+      color:var(--accent);
+      animation: blink 1.2s linear infinite;
+      width:max-content;
+    }
+    @keyframes blink{
+      0%{ opacity:1; transform:translateY(0); }
+      50%{ opacity:0.12; transform:translateY(-3px); }
+      100%{ opacity:1; transform:translateY(0); }
+    }
+
+    .useless-list{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background: rgba(255,255,255,0.02);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .progress-wrap{
+      width:100%;
+      margin-top:6px;
+    }
+    .fake-progress{
+      height:14px;
+      background: rgba(255,255,255,0.03);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .fake-bar{
+      height:100%;
+      width:99.3%; /* いつまでも99%台 */
+      background: linear-gradient(90deg, rgba(125,211,252,0.06), rgba(139,92,246,0.06));
+      transition: width 1s ease;
+    }
+
+    .right {
+      padding:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .big-button{
+      width:100%;
+      padding:12px 16px;
+      border-radius:10px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      background:transparent;
+      color:var(--accent);
+      outline:1px solid rgba(125,211,252,0.12);
+      box-shadow: 0 4px 18px rgba(2,6,23,0.5);
+    }
+
+    .counter{
+      font-size:42px;
+      font-weight:800;
+      text-align:center;
+      padding:14px 10px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border:1px solid rgba(255,255,255,0.02);
+      color:#ffffff;
+    }
+
+    .message{
+      min-height:56px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:8px;
+      background: rgba(255,255,255,0.01);
+      color:var(--muted);
+      padding:10px;
+      text-align:center;
+    }
+
+    footer{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .tiny{
+      font-size:12px;
+      color:rgba(255,255,255,0.45);
+    }
+
+    /* レスポンシブ */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; }
+      .right{ order:2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="title">
+      <div>
+        <h1 id="title">無駄ウェブ — ただ表示されるだけ</h1>
+        <p class="lead">このページは何の役にも立ちません。安心して無駄をお楽しみください。</p>
+
+        <div class="screen" aria-live="polite">
+          <div>
+            <span class="blinker" id="blinker">無駄</span>
+            <span style="margin-left:12px;" class="chip">完全放置OK</span>
+            <span class="chip">進捗: 永遠の99%</span>
+            <span class="chip">音無し</span>
+          </div>
+
+          <div class="message" id="message">ようこそ。意味はありません。</div>
+
+          <div class="useless-list" aria-hidden="false">
+            <div class="chip">色: #0f1724</div>
+            <div class="chip">作者: あなた</div>
+            <div class="chip">状態: ぼんやり</div>
+            <div class="chip" id="random-fact">ランダム: —</div>
+          </div>
+
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="fake-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99.3">
+              <div class="fake-bar" id="fakeBar" style="width:99.3%"></div>
+            </div>
+            <div class="tiny" style="margin-top:6px;">読み込み中...（終わらない）</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right" aria-label="無駄コントロール">
+        <div>
+          <button class="big-button" id="doNothingBtn" type="button" aria-pressed="false">押しても何もしない</button>
+        </div>
+
+        <div>
+          <div class="tiny">カウントダウン（リセットされる）</div>
+          <div class="counter" id="counter">00:00:59</div>
+        </div>
+
+        <div>
+          <div class="tiny">無駄メッセージ</div>
+          <div class="message" id="sidebarMessage">誰も読んでいない…かも。</div>
+        </div>
+
+        <div style="margin-top:auto">
+          <div class="tiny" style="text-align:center">© 無駄研究所</div>
+        </div>
+      </aside>
+
+      <footer>
+        <div class="tiny">作成日: ただ今（ただ表示）</div>
+        <div class="tiny">Tip: 右上のボタンは押しても何も起きないよ</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 無駄ランダム文言
+    const facts = [
+      "空気は無駄に存在する。",
+      "このサイトはコーヒーを飲みません。",
+      "指で押しても何も出ません。",
+      "99%の進捗はとても誠実に無駄です。",
+      "時計は時々眠る。",
+      "あなたのクリックは優雅に無視されました。"
+    ];
+    const randFactEl = document.getElementById('random-fact');
+    const messageEl = document.getElementById('message');
+    const sidebarMessage = document.getElementById('sidebarMessage');
+    const doNothingBtn = document.getElementById('doNothingBtn');
+
+    // ランダム事実を定期的に更新（でも意味ない）
+    function updateRandom(){
+      const r = facts[Math.floor(Math.random()*facts.length)];
+      randFactEl.textContent = 'ランダム: ' + r;
+    }
+    updateRandom();
+    setInterval(updateRandom, 3700); // 3.7秒ごとに変わる
+
+    // サイドバーのメッセージをゆっくり変える
+    const sideMsgs = [
+      "誰も読んでいない…かも。",
+      "ただの文字列です。",
+      "本当に無駄？",
+      "無駄の美学。",
+      "観察者はあなたです。"
+    ];
+    let si = 0;
+    setInterval(()=>{
+      si = (si+1) % sideMsgs.length;
+      sidebarMessage.textContent = sideMsgs[si];
+    }, 4500);
+
+    // 押しても何もしないボタン挙動（見せかけの反応のみ）
+    doNothingBtn.addEventListener('click', () => {
+      // 見た目だけ変わってすぐ戻る（でも機能はしない）
+      doNothingBtn.setAttribute('aria-pressed','true');
+      doNothingBtn.textContent = "押した（でも何もしない）";
+      setTimeout(()=> {
+        doNothingBtn.textContent = "押しても何もしない";
+        doNothingBtn.setAttribute('aria-pressed','false');
+      }, 1400);
+    });
+
+    // 終わらないカウントダウン（59秒から0になったらリセット）
+    const counterEl = document.getElementById('counter');
+    let seconds = 59;
+    let minutes = 0;
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function tick(){
+      if(seconds === 0 && minutes === 0){
+        // 優雅にリセット（何度でも）
+        seconds = 59;
+        minutes = 0;
+        messageEl.textContent = "カウントダウンがリセットされました（理由なし）";
+        // しれっと進捗を99.9に見せる
+        document.getElementById('fakeBar').style.width = (99 + Math.random()*0.8) + '%';
+      } else {
+        if(seconds === 0){
+          minutes = Math.max(0, minutes-1);
+          seconds = 59;
+        } else {
+          seconds--;
+        }
+      }
+      counterEl.textContent = pad(minutes) + ":" + pad(seconds);
+    }
+    setInterval(tick, 1000);
+
+    // マウスが画面から出ると「無駄」ポップを一回だけ
+    let leftOnce=false;
+    document.addEventListener('mouseleave', (e)=>{
+      if(leftOnce) return;
+      leftOnce = true;
+      messageEl.textContent = "おっと、出て行かないで — でもここは無駄だよ";
+    });
+
+    // キーボード入力を拾っても無駄な応答
+    document.addEventListener('keydown', (e)=>{
+      const k = e.key;
+      messageEl.textContent = `あなたは「${k}」を押しました。でも何も変わりません。`;
+      // 2秒で元に戻す
+      setTimeout(()=> messageEl.textContent = "ようこそ。意味はありません。", 2000);
+    });
+
+    // 最後に、ページ読み込み時に小さな歓迎ログ（コンソールは無駄の聖域）
+    console.log("無駄ウェブへようこそ — console は無駄でも優雅にある。");
+  </script>
+</body>
+</html>
